@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Criativos & Produtos · Use Tricô</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Identidade clara, premium — fundo branco, verde sofisticado nos detalhes, Fraunces + Inter. Design comprometido com tema claro. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --bg-alt:#f6f8f4; --surface:#ffffff; --ink:#1b2620; --muted:#64706a;
+  --line:#e6eae1; --line-2:#eef1ea; --pine:#1f5b3c; --pine-ink:#184a30; --sage:#8aae96; --sage-soft:#eef4ec;
+  --good:#1f7a4d; --warn:#9a6a16; --warn-bg:#f8efd9; --crit:#a8392a; --crit-bg:#f8e7e2;
+  --shadow:0 1px 2px rgba(27,42,34,.04),0 10px 30px rgba(27,42,34,.05);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;font-size:15.5px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);font-weight:560;text-wrap:balance;line-height:1.1;margin:0;color:var(--pine-ink)}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);letter-spacing:-.012em;margin-bottom:.1em}
+h3{font-size:1.12rem;font-weight:600;color:var(--ink)}
+p{margin:.5em 0}
+a{color:var(--pine);text-underline-offset:2px}
+.eyebrow{font-family:var(--sans);font-weight:700;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--pine)}
+.lede{color:var(--muted);font-size:1.03rem;max-width:64ch}
+.num{font-variant-numeric:tabular-nums}
+.sticky{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.sticky .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:11px}
+.sticky b{font-family:var(--serif);font-weight:600;color:var(--pine-ink)}
+.tag{font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+section{padding-block:40px;border-top:1px solid var(--line)}
+section.alt{background:var(--bg-alt);border-top:1px solid var(--line)}
+.hero{padding-block:54px 34px}
+.hero h1{font-size:clamp(2.6rem,6.8vw,4.6rem);letter-spacing:-.022em;margin:.14em 0 .2em}
+.hero .sub{display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin-top:18px}
+.hero .sub b{color:var(--ink)}
+.findings{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(246px,1fr));gap:15px;counter-reset:f}
+.findings li{counter-increment:f;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 50px;position:relative;box-shadow:var(--shadow);font-size:.93rem}
+.findings li::before{content:counter(f);position:absolute;left:16px;top:17px;width:24px;height:24px;border-radius:50%;background:var(--sage-soft);color:var(--pine-ink);font-size:.78rem;font-weight:700;display:grid;place-items:center;font-family:var(--serif);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.subhead{display:flex;align-items:baseline;gap:10px;margin:26px 0 14px;flex-wrap:wrap}
+.subhead h3{font-family:var(--serif);font-size:1.3rem;color:var(--pine-ink)}
+.subhead .cap{font-size:.8rem;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:11px;min-width:0}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.card h3{font-size:1.04rem;line-height:1.2}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.c-active{background:var(--sage-soft);color:var(--good)}
+.c-paused{background:var(--warn-bg);color:var(--warn)}
+.c-crit{background:var(--crit-bg);color:var(--crit)}
+.c-new{background:#e7eef8;color:#2b5aa0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:11px 8px;font-variant-numeric:tabular-nums;border-top:1px solid var(--line-2);padding-top:12px}
+.metrics div{min-width:0}
+.metrics .m{font-size:.64rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.metrics .x{font-size:1.02rem;font-weight:600;font-family:var(--serif);color:var(--ink)}
+.why{font-size:.88rem;color:var(--muted)}
+.why b{color:var(--ink)}
+.cardfoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;font-size:.82rem}
+.cardfoot a{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;text-decoration:none;color:var(--pine);background:var(--bg-alt)}
+.cardfoot .lowconf{color:var(--muted);font-size:.76rem;align-self:center}
+.pos{color:var(--good)}.neg{color:var(--crit)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:11px 13px;text-align:right;border-bottom:1px solid var(--line-2);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:180px}
+thead th{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;background:var(--bg-alt)}
+tbody tr:last-child td{border-bottom:0}
+.cls{font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.02em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.q{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.q .item{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--sage);border-radius:0 12px 12px 0;padding:14px 16px;box-shadow:var(--shadow)}
+.q .item p{margin:.2em 0;font-size:.9rem}
+.q .item .ask{font-weight:650;color:var(--pine-ink)}
+.brief{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.brief .b{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.brief .b .p{font-size:.68rem;font-weight:700;color:var(--pine);letter-spacing:.06em;text-transform:uppercase}
+.brief .b h3{margin:.3em 0 .1em}
+.muted{color:var(--muted)}
+.flag{background:var(--sage-soft);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:.86rem;margin-top:16px}
+@media (max-width:720px){.cols,.q{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+
+<div class="sticky"><div class="wrap"><b>Use Tricô — Criativos & Produtos</b><span class="tag">23/11 – 29/11/2026</span></div></div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Para o time de conteúdo · Meta Ads + GA4 · Edição semanal</div>
+  <h1>Criativos & Produtos</h1>
+  <p class="lede">Quais peças estão vendendo, por que merecem ser reproduzidas e o que o time precisa gravar. Nesta edição, os anúncios são lidos de quinta a domingo (26 a 29/11, comparados com 19 a 22/11) e os produtos, na semana completa.</p>
+  <div class="sub">
+    <span>Conta <b>USE TRICÔ · FUSO BR</b></span><span>Anúncios <b>26/11–29/11/2026</b> (qui–dom) vs <b>19/11–22/11</b></span>
+    <span>Produtos <b>23/11–29/11/2026</b> (seg–dom)</span>
+    <span>Fontes <b>Meta Ads · GA4</b></span>
+  </div>
+</header>
+
+<div class="flag" role="note" style="margin:0 0 34px"><b>Observação sobre o período.</b> De 16/11 a 18/11, na semana anterior, uma instabilidade na integração entre a plataforma Tray e a Meta comprometeu o registro de eventos de carrinho, checkout e compra nos anúncios. Para evitar distorções, a análise de desempenho dos anúncios considera somente os dias com mensuração validada nas duas semanas — de quinta a domingo, 26 a 29/11, comparados com 19 a 22/11. O período de 26 a 29/11 inclui a Black Friday, e o de 19 a 22/11 é de uma semana comum: a diferença entre eles reflete também o período promocional, e não só os anúncios. Os indicadores de produtos, que vêm do Google Analytics, mantêm o período semanal completo (23 a 29/11).</div>
+
+<section>
+  <div class="eyebrow">O essencial</div>
+  <h2>Principais descobertas</h2>
+  <p class="lede" style="margin-bottom:22px">Cinco leituras que orientam a produção de conteúdo desta semana. Nos anúncios, são quatro dias de cada lado, e o período atual inclui a Black Friday: as diferenças mostram o que aconteceu, não o quanto se deve a cada criativo.</p>
+  <ol class="findings">
+    <li><b>A Calça Janaína Jeans (AN8) foi o anúncio com mais vendas atribuídas de 26 a 29/11.</b> <b>22 compras</b>, R$24,0 mil de receita atribuída, ROAS 14,1 e CPA de R$77, com investimento parecido com o de 19–22/11 (R$1.664 → R$1.701), quando teve 7 compras e ROAS 2,6. Como o período inclui a Black Friday, a diferença não pode ser creditada só ao criativo.</li>
+    <li><b>Looks Verde segue como a referência mais estável.</b> Foi o único anúncio com bons resultados nos dois períodos: de 14 para 18 compras e ROAS de 5,4 para 10,1, com verba parecida (R$1.480 → R$1.433). Já tinha sido o destaque da edição anterior.</li>
+    <li><b>Três anúncios novos chegaram a 5 compras ou mais.</b> Calça Linho Puro Italiano (6 compras, ROAS 7,7), Calça de Moletom Biamar (Ad 55, 5 compras, ROAS 5,0) e Calça Barrel Greta (Ad 70, 5 compras, ROAS 4,5), todos sem entrega em 19–22/11. São quatro dias dentro do período promocional: vale ver se o resultado se repete.</li>
+    <li><b>No site, a Blusa Camila em Tranças Caneladas liderou com folga.</b> <b>R$14,4 mil</b>, 48 unidades e 4,77% de compras por visualização na semana de 23 a 29/11 — 71% acima da receita do 2º produto. Nenhum anúncio com entrega nos dias analisados leva o nome "Camila".</li>
+    <li><b>Peças BIAMAR vendem bem com pouca vitrine.</b> Regata BIAMAR Decote Coração (14 un, 286 visualizações), Vestido BIAMAR Midi Canelado (13 un, 234) e Camisa BIAMAR Manga Curta Viscolinho (12 un, 207), todas entre 4,90% e 5,80% de compras por visualização. Na outra ponta, a Blusa BIAMAR Tricô Vazado 12047 foi a peça mais vista do site (1.346 visualizações) sem nenhuma unidade vendida.</li>
+  </ol>
+</section>
+
+<section class="alt">
+  <div class="eyebrow">O que reproduzir</div>
+  <h2>Melhores criativos nos dias com medição válida (26 a 29/11)</h2>
+  <p class="lede">Os anúncios que mais venderam de quinta a domingo (26 a 29/11), identificados por ID real, com as métricas individuais desses quatro dias. ROAS e CPA de combinação campanha×anúncio; eficiência exige amostra, por isso o volume de compras aparece em cada card. O período inclui a Black Friday.</p>
+  <div class="grid" style="margin-top:18px">
+    <div class="card">
+      <div class="top"><h3>Calça Janaína Jeans (AN8)</h3><span class="chip c-new">Em alta</span></div>
+      <div class="why">Catálogo. <b>Maior volume e maior receita</b> dos dias analisados. Em 19–22/11, com verba parecida, tinha 7 compras e ROAS 2,6.</div>
+      <div class="metrics">
+        <div><div class="m">Invest.</div><div class="x">R$1.701</div></div><div><div class="m">Compras</div><div class="x">22</div></div><div><div class="m">ROAS</div><div class="x pos">14,1</div></div>
+        <div><div class="m">Receita</div><div class="x">R$24,0k</div></div><div><div class="m">CPA</div><div class="x">R$77</div></div><div><div class="m">CTR link</div><div class="x">3,47%</div></div>
+        <div><div class="m">CPC link</div><div class="x">R$2,15</div></div>
+      </div>
+      <div class="cardfoot"><a href="https://fb.me/23UV1TGHLAoOMVE" target="_blank" rel="noopener">Prévia do anúncio</a></div>
+    </div>
+    <div class="card">
+      <div class="top"><h3>Looks Verde (coleção)</h3><span class="chip c-active">Consistente</span></div>
+      <div class="why">Curadoria de looks. Segundo maior volume (18 compras) e o <b>maior CTR de link</b> entre os anúncios com 5 compras ou mais.</div>
+      <div class="metrics">
+        <div><div class="m">Invest.</div><div class="x">R$1.433</div></div><div><div class="m">Compras</div><div class="x">18</div></div><div><div class="m">ROAS</div><div class="x pos">10,1</div></div>
+        <div><div class="m">Receita</div><div class="x">R$14,5k</div></div><div><div class="m">CPA</div><div class="x">R$80</div></div><div><div class="m">CTR link</div><div class="x">6,50%</div></div>
+        <div><div class="m">CPC link</div><div class="x">R$1,45</div></div>
+      </div>
+      <div class="cardfoot"><a href="https://fb.me/1UkgHgrntOEnnOq" target="_blank" rel="noopener">Prévia do anúncio</a></div>
+    </div>
+    <div class="card">
+      <div class="top"><h3>Black Sale — Tá Rolando Agora (Ad 05)</h3><span class="chip c-new">Em alta</span></div>
+      <div class="why">Vídeo · post IG. 7 compras e ROAS 7,3; em 19–22/11 teve 1 compra com verba um pouco menor.</div>
+      <div class="metrics">
+        <div><div class="m">Invest.</div><div class="x">R$906</div></div><div><div class="m">Compras</div><div class="x">7</div></div><div><div class="m">ROAS</div><div class="x pos">7,3</div></div>
+        <div><div class="m">Receita</div><div class="x">R$6,7k</div></div><div><div class="m">CPA</div><div class="x">R$129</div></div><div><div class="m">CTR link</div><div class="x">3,33%</div></div>
+        <div><div class="m">CPC link</div><div class="x">R$1,84</div></div>
+      </div>
+      <div class="cardfoot"><a href="https://www.instagram.com/p/Dfe94lfsd5_/" target="_blank" rel="noopener">▶ Post IG</a></div>
+    </div>
+    <div class="card">
+      <div class="top"><h3>Calça Linho Puro Italiano</h3><span class="chip c-new">Novo destaque</span></div>
+      <div class="why">Vídeo de peça única · post IG. Sem entrega em 19–22/11; estreou com 6 compras, ROAS 7,7 e CTR de link de 6,18%.</div>
+      <div class="metrics">
+        <div><div class="m">Invest.</div><div class="x">R$789</div></div><div><div class="m">Compras</div><div class="x">6</div></div><div><div class="m">ROAS</div><div class="x pos">7,7</div></div>
+        <div><div class="m">Receita</div><div class="x">R$6,0k</div></div><div><div class="m">CPA</div><div class="x">R$131</div></div><div><div class="m">CTR link</div><div class="x">6,18%</div></div>
+        <div><div class="m">CPC link</div><div class="x">R$1,40</div></div>
+      </div>
+      <div class="cardfoot"><a href="https://www.instagram.com/p/Df-0T11Mt47/" target="_blank" rel="noopener">▶ Post IG</a></div>
+    </div>
+    <div class="card">
+      <div class="top"><h3>Black Sale — Descubra os 70% OFF (Ad 06)</h3><span class="chip c-new">Em alta</span></div>
+      <div class="why">Vídeo · post IG. 6 compras e o melhor ROAS entre os anúncios com 5 compras ou mais depois da Calça Janaína (11,6).</div>
+      <div class="metrics">
+        <div><div class="m">Invest.</div><div class="x">R$506</div></div><div><div class="m">Compras</div><div class="x">6</div></div><div><div class="m">ROAS</div><div class="x pos">11,6</div></div>
+        <div><div class="m">Receita</div><div class="x">R$5,8k</div></div><div><div class="m">CPA</div><div class="x">R$84</div></div><div><div class="m">CTR link</div><div class="x">4,37%</div></div>
+        <div><div class="m">CPC link</div><div class="x">R$1,37</div></div>
+      </div>
+      <div class="cardfoot"><a href="https://www.instagram.com/p/Dfe92t1M0xJ/" target="_blank" rel="noopener">▶ Post IG</a></div>
+    </div>
+    <div class="card">
+      <div class="top"><h3>Camisa Nozinho</h3><span class="chip c-paused">Em observação</span></div>
+      <div class="why">Vídeo · post IG. 4 compras e ROAS 6,3 — resultado promissor, ainda com poucas compras para confirmar consistência.</div>
+      <div class="metrics">
+        <div><div class="m">Invest.</div><div class="x">R$772</div></div><div><div class="m">Compras</div><div class="x">4</div></div><div><div class="m">ROAS</div><div class="x pos">6,3</div></div>
+        <div><div class="m">Receita</div><div class="x">R$4,9k</div></div><div><div class="m">CPA</div><div class="x">R$193</div></div><div><div class="m">CTR link</div><div class="x">3,43%</div></div>
+        <div><div class="m">CPC link</div><div class="x">R$2,62</div></div>
+      </div>
+      <div class="cardfoot"><a href="https://www.instagram.com/p/DePn8Kns1-8/" target="_blank" rel="noopener">▶ Post IG</a></div>
+    </div>
+    <div class="card">
+      <div class="top"><h3>Camisa Bianca (AN9)</h3><span class="chip c-paused">Em observação</span></div>
+      <div class="why">Catálogo. As mesmas 6 compras de 19–22/11 com pouco mais da metade da verba, e ROAS de 3,4 para 5,2.</div>
+      <div class="metrics">
+        <div><div class="m">Invest.</div><div class="x">R$794</div></div><div><div class="m">Compras</div><div class="x">6</div></div><div><div class="m">ROAS</div><div class="x pos">5,2</div></div>
+        <div><div class="m">Receita</div><div class="x">R$4,1k</div></div><div><div class="m">CPA</div><div class="x">R$132</div></div><div><div class="m">CTR link</div><div class="x">3,61%</div></div>
+        <div><div class="m">CPC link</div><div class="x">R$2,20</div></div>
+      </div>
+      <div class="cardfoot"><a href="https://fb.me/2drzxm6F3BxWwTv" target="_blank" rel="noopener">Prévia do anúncio</a></div>
+    </div>
+    <div class="card">
+      <div class="top"><h3>Black Sale — Conjunto que Valoriza (Ad 03)</h3><span class="chip c-paused">Em observação</span></div>
+      <div class="why">Vídeo · post IG. 4 compras e ROAS 12,8 com verba menor que a dos demais destaques — ainda com poucas compras para confirmar consistência.</div>
+      <div class="metrics">
+        <div><div class="m">Invest.</div><div class="x">R$312</div></div><div><div class="m">Compras</div><div class="x">4</div></div><div><div class="m">ROAS</div><div class="x pos">12,8</div></div>
+        <div><div class="m">Receita</div><div class="x">R$4,0k</div></div><div><div class="m">CPA</div><div class="x">R$78</div></div><div><div class="m">CTR link</div><div class="x">4,09%</div></div>
+        <div><div class="m">CPC link</div><div class="x">R$2,11</div></div>
+      </div>
+      <div class="cardfoot"><a href="https://www.instagram.com/p/Dfe92yzMFh2/" target="_blank" rel="noopener">▶ Post IG</a></div>
+    </div>
+    <div class="card">
+      <div class="top"><h3>Calça de Moletom BIAMAR (Ad 55)</h3><span class="chip c-new">Novo destaque</span></div>
+      <div class="why">Vídeo narrado · post IG. Sem entrega em 19–22/11; estreou com 5 compras, ROAS 5,0 e CPA de R$104.</div>
+      <div class="metrics">
+        <div><div class="m">Invest.</div><div class="x">R$519</div></div><div><div class="m">Compras</div><div class="x">5</div></div><div><div class="m">ROAS</div><div class="x pos">5,0</div></div>
+        <div><div class="m">Receita</div><div class="x">R$2,6k</div></div><div><div class="m">CPA</div><div class="x">R$104</div></div><div><div class="m">CTR link</div><div class="x">2,54%</div></div>
+        <div><div class="m">CPC link</div><div class="x">R$1,96</div></div>
+      </div>
+      <div class="cardfoot"><a href="https://www.instagram.com/p/DgJO6a-MqNr/" target="_blank" rel="noopener">▶ Post IG</a></div>
+    </div>
+    <div class="card">
+      <div class="top"><h3>Calça Barrel Greta (Ad 70)</h3><span class="chip c-new">Novo destaque</span></div>
+      <div class="why">Vídeo narrado · post IG. Sem entrega em 19–22/11; estreou com 5 compras e ROAS 4,5.</div>
+      <div class="metrics">
+        <div><div class="m">Invest.</div><div class="x">R$770</div></div><div><div class="m">Compras</div><div class="x">5</div></div><div><div class="m">ROAS</div><div class="x pos">4,5</div></div>
+        <div><div class="m">Receita</div><div class="x">R$3,4k</div></div><div><div class="m">CPA</div><div class="x">R$154</div></div><div><div class="m">CTR link</div><div class="x">3,11%</div></div>
+        <div><div class="m">CPC link</div><div class="x">R$1,34</div></div>
+      </div>
+      <div class="cardfoot"><a href="https://www.instagram.com/p/DgJO6fbskPR/" target="_blank" rel="noopener">▶ Post IG</a></div>
+    </div>
+  </div>
+
+  <div class="subhead"><h3>Promissores</h3><span class="cap">Sinal positivo inicial — resultado promissor, ainda com poucas compras para confirmar consistência</span></div>
+  <div class="grid">
+    <div class="card">
+      <div class="top"><h3>Rancho BIAMAR da Lígia (Ad 34)</h3><span class="chip c-new">Sinal inicial</span></div>
+      <div class="why">Vídeo · post IG. Pouca verba (R$130) e 2 compras de valor alto — o ROAS reflete poucas compras, <b>sinal, não prova</b>.</div>
+      <div class="metrics">
+        <div><div class="m">Invest.</div><div class="x">R$130</div></div><div><div class="m">Compras</div><div class="x">2*</div></div><div><div class="m">ROAS</div><div class="x">16,9*</div></div>
+        <div><div class="m">Receita</div><div class="x">R$2.194</div></div><div><div class="m">CPA</div><div class="x">R$65</div></div><div><div class="m">CTR link</div><div class="x">1,75%</div></div>
+        <div><div class="m">CPC link</div><div class="x">R$2,03</div></div>
+      </div>
+      <div class="cardfoot"><a href="https://www.instagram.com/p/DfzcKJisxxt/" target="_blank" rel="noopener">▶ Post IG</a><span class="lowconf">*amostra mínima — 2 compras</span></div>
+    </div>
+    <div class="card">
+      <div class="top"><h3>Linho BIAMAR 4 Cores (Ad 18)</h3><span class="chip c-new">Sinal inicial</span></div>
+      <div class="why">Vídeo · post IG. 1 compra de valor alto com R$86 de verba — sinal positivo, ainda sem volume para confirmar.</div>
+      <div class="metrics">
+        <div><div class="m">Invest.</div><div class="x">R$86</div></div><div><div class="m">Compras</div><div class="x">1*</div></div><div><div class="m">ROAS</div><div class="x">15,3*</div></div>
+        <div><div class="m">Receita</div><div class="x">R$1.318</div></div><div><div class="m">CPA</div><div class="x">R$86</div></div><div><div class="m">CTR link</div><div class="x">1,93%</div></div>
+        <div><div class="m">CPC link</div><div class="x">R$3,91</div></div>
+      </div>
+      <div class="cardfoot"><a href="https://www.instagram.com/p/Dfw91x_MRb4/" target="_blank" rel="noopener">▶ Post IG</a><span class="lowconf">*amostra mínima — 1 compra</span></div>
+    </div>
+    <div class="card">
+      <div class="top"><h3>Black Sale — Estático Nova leva (Ad 12)</h3><span class="chip c-new">Sinal inicial</span></div>
+      <div class="why">Estático · post IG. 2 compras com ROAS 11,0 e CPA de R$78 — vale observar com mais entrega antes de concluir.</div>
+      <div class="metrics">
+        <div><div class="m">Invest.</div><div class="x">R$156</div></div><div><div class="m">Compras</div><div class="x">2*</div></div><div><div class="m">ROAS</div><div class="x">11,0*</div></div>
+        <div><div class="m">Receita</div><div class="x">R$1.703</div></div><div><div class="m">CPA</div><div class="x">R$78</div></div><div><div class="m">CTR link</div><div class="x">3,62%</div></div>
+        <div><div class="m">CPC link</div><div class="x">R$2,39</div></div>
+      </div>
+      <div class="cardfoot"><a href="https://www.instagram.com/p/DgFnvoFsLGa/" target="_blank" rel="noopener">▶ Post IG</a><span class="lowconf">*amostra mínima — 2 compras</span></div>
+    </div>
+    <div class="card">
+      <div class="top"><h3>Conjunto Tânia — Monocromático Chique (Ad 62)</h3><span class="chip c-new">Sinal inicial</span></div>
+      <div class="why">Vídeo narrado · post IG. 1 compra com ROAS 8,4 — o Conjunto Tânia é o 2º produto em receita do site na semana.</div>
+      <div class="metrics">
+        <div><div class="m">Invest.</div><div class="x">R$140</div></div><div><div class="m">Compras</div><div class="x">1*</div></div><div><div class="m">ROAS</div><div class="x">8,4*</div></div>
+        <div><div class="m">Receita</div><div class="x">R$1.173</div></div><div><div class="m">CPA</div><div class="x">R$140</div></div><div><div class="m">CTR link</div><div class="x">2,28%</div></div>
+        <div><div class="m">CPC link</div><div class="x">R$2,64</div></div>
+      </div>
+      <div class="cardfoot"><a href="https://www.instagram.com/p/DgJO6SUskzx/" target="_blank" rel="noopener">▶ Post IG</a><span class="lowconf">*amostra mínima — 1 compra</span></div>
+    </div>
+  </div>
+  <div class="flag">🔎 <b>Prévias.</b> "Post IG" abre o post real usado como criativo; "Prévia do anúncio" abre o preview do Meta. O conteúdo do vídeo costuma exigir login do Instagram/Meta.</div>
+</section>
+
+<section>
+  <div class="eyebrow">Mesmos dias, duas semanas</div>
+  <h2>Criativos que se destacam por mais tempo</h2>
+  <p class="lede">Comparação de <b>26–29/11 comparado com 19–22/11</b> (quinta a domingo nas duas semanas), sempre pelo <b>ID real</b> do anúncio. A regra de ouro é separar <b>eficiência</b> (ROAS/CPA, proporcionais) de <b>investimento</b>: mais compras com mais verba não é, por si, ganho de força. O período de 26 a 29/11 inclui a Black Friday; o de 19 a 22/11 é de uma semana comum. Por isso, as altas abaixo descrevem o que mudou entre os períodos, sem atribuir a diferença aos criativos.</p>
+
+  <div class="subhead"><h3>Consistentes</h3><span class="cap">bons resultados nos dois períodos — referência prioritária</span></div>
+  <div class="grid">
+    <div class="card">
+      <div class="top"><h3>Looks Verde (coleção)</h3><span class="chip c-active">Consistente</span></div>
+      <div class="why">Verba parecida (R$1.480 → R$1.433), mais compras e ROAS acima de 5 nos dois períodos, com CPA menor. A referência mais sólida desta edição.</div>
+      <div class="metrics">
+        <div><div class="m">Compras 19–22 → 26–29</div><div class="x">14 → 18</div></div><div><div class="m">ROAS</div><div class="x pos">5,4 → 10,1</div></div><div><div class="m">CPA</div><div class="x">106 → 80</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subhead"><h3>Em alta no período</h3><span class="cap">ROAS abaixo de 3 em 19–22/11 e acima de 4, com 5 compras ou mais, em 26–29/11</span></div>
+  <div class="grid">
+    <div class="card">
+      <div class="top"><h3>Calça Janaína Jeans (AN8)</h3><span class="chip c-new">Em alta</span></div>
+      <div class="why">Verba quase igual (R$1.664 → R$1.701), três vezes mais compras e CPA bem menor. A Black Friday está no período atual, então a diferença não se explica só pelo anúncio.</div>
+      <div class="metrics">
+        <div><div class="m">Compras 19–22 → 26–29</div><div class="x">7 → 22</div></div><div><div class="m">ROAS</div><div class="x pos">2,6 → 14,1</div></div><div><div class="m">CPA</div><div class="x">238 → 77</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="top"><h3>Black Sale — Ad 05 e Ad 06</h3><span class="chip c-new">Em alta</span></div>
+      <div class="why">Vídeos da campanha Black Sale, com 1 compra cada em 19–22/11. Em 26–29/11, com mais verba (R$783 → R$906 e R$333 → R$506), chegaram a 7 e 6 compras.</div>
+      <div class="metrics">
+        <div><div class="m">Ad 05 compras</div><div class="x">1* → 7</div></div><div><div class="m">Ad 05 ROAS</div><div class="x pos">0,9* → 7,3</div></div><div><div class="m">Ad 05 CPA</div><div class="x">783 → 129</div></div>
+        <div><div class="m">Ad 06 compras</div><div class="x">1* → 6</div></div><div><div class="m">Ad 06 ROAS</div><div class="x pos">0,9* → 11,6</div></div><div><div class="m">Ad 06 CPA</div><div class="x">333 → 84</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subhead"><h3>Novos destaques</h3><span class="cap">sem entrega em 19–22/11 — estrearam vendendo</span></div>
+  <div class="grid">
+    <div class="card">
+      <div class="top"><h3>Calça Linho Puro Italiano</h3><span class="chip c-new">Novo destaque</span></div>
+      <div class="why">Vídeo de peça única. 6 compras com ROAS 7,7 nos quatro dias.</div>
+      <div class="metrics">
+        <div><div class="m">Compras 26–29</div><div class="x">6</div></div><div><div class="m">ROAS</div><div class="x pos">7,7</div></div><div><div class="m">CPA</div><div class="x">131</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="top"><h3>Calça de Moletom BIAMAR (Ad 55) e Calça Barrel Greta (Ad 70)</h3><span class="chip c-new">Novo destaque</span></div>
+      <div class="why">Vídeos narrados. 5 compras cada: Moletom BIAMAR com ROAS 5,0 (R$519) e Barrel Greta com ROAS 4,5 (R$770).</div>
+      <div class="metrics">
+        <div><div class="m">Moletom 26–29</div><div class="x">5 · 5,0</div></div><div><div class="m">Greta 26–29</div><div class="x">5 · 4,5</div></div><div><div class="m">CPA</div><div class="x">104 · 154</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subhead"><h3>Tabela completa da comparação</h3><span class="cap">mesmos dias da semana — 19–22/11 e 26–29/11</span></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Criativo</th><th>Produto</th><th>19–22 compras</th><th>19–22 ROAS</th><th>26–29 compras</th><th>26–29 ROAS</th><th>Leitura</th></tr></thead>
+    <tbody>
+      <tr><td>Calça Janaína Jeans (AN8)</td><td>Calça Janaína</td><td>7</td><td>2,6</td><td>22</td><td class="pos">14,1</td><td style="text-align:left"><span class="cls" style="color:#2b5aa0">Em alta</span> — verba parecida</td></tr>
+      <tr><td>Looks Verde (an11)</td><td>Coleção</td><td>14</td><td>5,4</td><td>18</td><td class="pos">10,1</td><td style="text-align:left"><span class="cls pos">Consistente</span></td></tr>
+      <tr><td>Black Sale — Tá Rolando Agora (Ad 05)</td><td>Black Sale</td><td>1*</td><td>0,9*</td><td>7</td><td class="pos">7,3</td><td style="text-align:left"><span class="cls" style="color:#2b5aa0">Em alta</span> — mais verba</td></tr>
+      <tr><td>Calça Linho Puro Italiano</td><td>Calça Linho</td><td>—</td><td>—</td><td>6</td><td class="pos">7,7</td><td style="text-align:left"><span class="cls" style="color:#2b5aa0">Novo destaque</span></td></tr>
+      <tr><td>Black Sale — Descubra os 70% OFF (Ad 06)</td><td>Black Sale</td><td>1*</td><td>0,9*</td><td>6</td><td class="pos">11,6</td><td style="text-align:left"><span class="cls" style="color:#2b5aa0">Em alta</span> — mais verba</td></tr>
+      <tr><td>Camisa Nozinho</td><td>Camisa Nozinho</td><td>2*</td><td>1,3*</td><td>4</td><td class="pos">6,3</td><td style="text-align:left"><span class="cls" style="color:var(--warn)">Em observação</span> — ainda abaixo de 5 compras</td></tr>
+      <tr><td>Camisa Bianca (AN9)</td><td>Camisa Bianca</td><td>6</td><td>3,4</td><td>6</td><td class="pos">5,2</td><td style="text-align:left"><span class="cls" style="color:var(--warn)">Em observação</span> — mesmas compras com menos verba</td></tr>
+      <tr><td>Black Sale — Conjunto que Valoriza (Ad 03)</td><td>Black Sale</td><td>2*</td><td>6,6*</td><td>4</td><td class="pos">12,8</td><td style="text-align:left"><span class="cls" style="color:var(--warn)">Em observação</span> — ainda abaixo de 5 compras</td></tr>
+      <tr><td>Calça Barrel Greta (Ad 70)</td><td>Calça Greta</td><td>—</td><td>—</td><td>5</td><td class="pos">4,5</td><td style="text-align:left"><span class="cls" style="color:#2b5aa0">Novo destaque</span></td></tr>
+      <tr><td>Inverno Europeu + Mala BIAMAR (Ad 32)</td><td>Coleção de inverno</td><td>1*</td><td>1,0*</td><td>4</td><td class="pos">13,0</td><td style="text-align:left"><span class="cls" style="color:var(--warn)">Em observação</span> — menos verba, ainda abaixo de 5 compras</td></tr>
+      <tr><td>Black Sale — Estático Variação 3 (Ad 09)</td><td>Black Sale</td><td>0*</td><td>—</td><td>3</td><td class="pos">13,1</td><td style="text-align:left"><span class="cls" style="color:var(--warn)">Em observação</span> — 3 compras</td></tr>
+      <tr><td>Rancho BIAMAR da Lígia (Ad 35)</td><td>Coleção de inverno</td><td>2*</td><td>13,2*</td><td>3</td><td class="pos">23,6</td><td style="text-align:left"><span class="cls" style="color:var(--warn)">Em observação</span> — poucas compras de valor alto</td></tr>
+      <tr><td>Calça de Moletom BIAMAR (Ad 55)</td><td>Calça Moletom</td><td>—</td><td>—</td><td>5</td><td class="pos">5,0</td><td style="text-align:left"><span class="cls" style="color:#2b5aa0">Novo destaque</span></td></tr>
+      <tr><td>Calça Jeans Cloe</td><td>Calça Cloe</td><td>4</td><td>3,4</td><td>5</td><td class="pos">6,7</td><td style="text-align:left"><span class="cls" style="color:var(--warn)">Em observação</span> — menos verba</td></tr>
+      <tr><td>Inverno Europeu + Mala BIAMAR (Ad 14)</td><td>Coleção de inverno</td><td>0*</td><td>—</td><td>4</td><td class="pos">9,8</td><td style="text-align:left"><span class="cls" style="color:var(--warn)">Em observação</span> — ainda abaixo de 5 compras</td></tr>
+      <tr><td>Calça Linho Prateleira</td><td>Calça Linho</td><td>7</td><td>3,5</td><td>4</td><td class="neg">2,8</td><td style="text-align:left"><span class="cls" style="color:var(--warn)">Em observação</span> — metade da verba, ROAS menor</td></tr>
+      <tr><td>Calça Viviane BIAMAR (Ad 44)</td><td>Calça Viviane</td><td>7</td><td>2,4</td><td>3</td><td class="pos">5,4</td><td style="text-align:left"><span class="cls" style="color:var(--warn)">Em observação</span> — verba bem menor (R$1.619 → R$348)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="why" style="margin-top:12px">* Amostra pequena: menos de 3 compras não sustentam conclusão de ROAS. Cada lado da comparação tem quatro dias (quinta a domingo), e o período atual inclui a Black Friday; os dados não determinam a causa de nenhuma mudança. <b>Looks Verde</b> é a referência que se manteve nos dois períodos; as altas da <b>Calça Janaína (AN8)</b> e dos vídeos <b>Black Sale</b> aconteceram no período promocional e precisam ser confirmadas em semanas comuns.</p>
+</section>
+
+<section class="alt">
+  <div class="eyebrow">Vitrine</div>
+  <h2>Produtos que mais venderam</h2>
+  <p class="lede">Métricas de item do GA4 na semana completa, de 23 a 29/11 (visualizações, carrinhos, unidades, receita). Não usamos "sessões por produto": o agrupamento repete contagens entre variantes — lacuna declarada.</p>
+  <div class="tablewrap" style="margin-top:16px"><table>
+    <thead><tr><th>Produto</th><th>Receita</th><th>Unid.</th><th>Views</th><th>ATC</th><th>Compras por visualização</th></tr></thead>
+    <tbody>
+      <tr><td>Blusa Camila em Tranças Caneladas 100% Algodão 45027</td><td>R$14.395</td><td>48</td><td>1.006</td><td>31</td><td class="pos">4,8%</td></tr>
+      <tr><td>Conjunto Tânia Blusa Manga Curta e Calça Reta em Viscose</td><td>R$8.399</td><td>12</td><td>1.166</td><td>19</td><td class="pos">1,0%</td></tr>
+      <tr><td>Camisa Mullet Poá Bianca Linho Italiano 11225</td><td>R$7.199</td><td>12</td><td>457</td><td>11</td><td class="pos">2,6%</td></tr>
+      <tr><td>Camisa BIAMAR em Linho 100% com Bolso Frontal 12276</td><td>R$5.887</td><td>8</td><td>509</td><td>7</td><td class="pos">1,6%</td></tr>
+      <tr><td>Camisa BIAMAR Manga Curta Viscolinho 12349</td><td>R$5.567</td><td>12</td><td>207</td><td>10</td><td class="pos">5,8%</td></tr>
+      <tr><td>Casaco Alongado Canelado Louise 45926 <span class="muted">(poucas visualizações)</span></td><td>R$4.499</td><td>15</td><td>68</td><td>2</td><td class="pos">22,1%</td></tr>
+      <tr><td>Camisa Mavi em Linho Italiano com Bordado em Coração 93827</td><td>R$4.199</td><td>7</td><td>447</td><td>7</td><td class="pos">1,6%</td></tr>
+      <tr><td>Jaqueta Curta Giovana Linho Italiano 94327 <span class="muted">(poucas visualizações)</span></td><td>R$4.199</td><td>7</td><td>47</td><td>0</td><td class="pos">14,9%</td></tr>
+      <tr><td>Vestido Giovana Linho Italiano Bordado 94227</td><td>R$4.199</td><td>7</td><td>200</td><td>1</td><td class="pos">3,5%</td></tr>
+      <tr><td>Vestido BIAMAR Midi Canelado em Algodão 12559</td><td>R$4.159</td><td>13</td><td>234</td><td>6</td><td class="pos">5,6%</td></tr>
+    </tbody>
+  </table></div>
+  <div class="subhead"><h3>Oportunidades nos produtos</h3><span class="cap">muito interesse × pouca exposição</span></div>
+  <div class="cols">
+    <div style="min-width:0">
+      <div class="tablewrap"><table>
+        <thead><tr><th>Muito interesse, pouca compra</th><th>Views</th><th>Compras por visualização</th><th>Unid.</th></tr></thead>
+        <tbody>
+          <tr><td>Blusa/T-shirt BIAMAR Tricô Vazado 12047</td><td>1.346</td><td class="neg">0,00%</td><td>0</td></tr>
+          <tr><td>Calça BIAMAR Alfaiataria</td><td>1.141</td><td class="neg">0,18%</td><td>2</td></tr>
+          <tr><td>Calça Ana Reta Linho Italiano</td><td>1.102</td><td class="neg">0,45%</td><td>5</td></tr>
+        </tbody>
+      </table></div>
+      <p class="why">Muita gente olhando, poucas comprando. O dado mostra interesse forte pela peça, mas não aponta a causa dessa baixa taxa de compras por visualização (PDP, preço, grade, oferta, tráfego ou mensuração).</p>
+    </div>
+    <div style="min-width:0">
+      <div class="tablewrap"><table>
+        <thead><tr><th>Pouca exposição, boa resposta</th><th>Views</th><th>Compras por visualização</th><th>Unid.</th></tr></thead>
+        <tbody>
+          <tr><td>Casaco Alongado Canelado Louise 45926</td><td>68</td><td class="pos">22,06%</td><td>15</td></tr>
+          <tr><td>Regata BIAMAR Decote Coração 12537</td><td>286</td><td class="pos">4,90%</td><td>14</td></tr>
+          <tr><td>Regata Mara Canelada Decote Quadrado 42826</td><td>107</td><td class="pos">13,08%</td><td>14</td></tr>
+          <tr><td>Vestido BIAMAR Midi Canelado 12559</td><td>234</td><td class="pos">5,56%</td><td>13</td></tr>
+          <tr><td>Camisa BIAMAR Manga Curta Viscolinho 12349</td><td>207</td><td class="pos">5,80%</td><td>12</td></tr>
+        </tbody>
+      </table></div>
+      <p class="why">Muitas compras por visualização com pouca vitrine — candidatos a novos conteúdos. Com tão poucas visualizações, a taxa é instável: vale confirmar com mais exposição. A Bolsa em Camurça (24 unidades, R$0,24 de receita e nenhuma visualização) ficou fora da lista por não ter visualizações para comparar.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">A conexão</div>
+  <h2>Cruzamento entre criativos e produtos</h2>
+  <div class="q" style="margin-top:16px">
+    <div class="item"><p class="ask">Anunciamos o que mais vende?</p><p>Só em parte. A peça nº1 do site, <b>Blusa Camila em Tranças Caneladas</b> (48 un, R$14,4 mil), não tem anúncio com o nome "Camila" com entrega nos dias analisados. O <b>Conjunto Tânia</b>, 2º em receita (12 un), tem anúncios com o nome, ainda com poucas compras atribuídas (2* no vídeo do conjunto e 1* no Ad 62). A <b>Camisa Mullet Poá Bianca</b>, 3ª em receita, divide o nome com o anúncio Camisa Bianca (AN9), mas os dados não dizem se ele mostra esta mesma peça.</p></div>
+    <div class="item"><p class="ask">O que vende no site com pouca vitrine?</p><p>Malhas caneladas e básicos <b>BIAMAR</b>: <b>Casaco Louise</b> (15 un com 68 visualizações), <b>Regata Mara</b> (14 un, 107), <b>Regata BIAMAR Decote Coração</b> (14 un, 286), <b>Vestido BIAMAR Midi Canelado</b> (13 un, 234) e <b>Camisa BIAMAR Viscolinho</b> (12 un, 207). Oportunidade direta de novos conteúdos.</p></div>
+    <div class="item"><p class="ask">Que peças respondem no site e no Meta ao mesmo tempo?</p><p>A <b>Calça Janaína</b> aparece nas duas fontes, em escalas diferentes: 22 compras atribuídas ao anúncio AN8 e, no site, 5 unidades da Calça Jeans Janaína Barrel (748 visualizações, 41 carrinhos, 0,67%). São populações diferentes — compra atribuída ao anúncio pode incluir outras peças e não é unidade da peça.</p></div>
+    <div class="item"><p class="ask">Onde destravar demanda?</p><p><b>Blusa/T-shirt BIAMAR Tricô Vazado 12047</b> (1.346 visualizações, nenhuma unidade), <b>Calça BIAMAR Alfaiataria</b> (1.141, 0,18%) e <b>Calça Ana Reta Linho</b> (1.102, 0,45%). Os dois anúncios de catálogo com "alfaiataria" no nome somaram R$50 de verba e nenhuma compra nos dias analisados.</p></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="eyebrow">O que priorizar</div>
+  <h2>Direcionamento de novos criativos</h2>
+  <p class="lede">O que vale a pena gravar e por quê, com base nos dados desta semana. Como produzir e apresentar cada peça é decisão do time da Use Tricô. Priorizamos a referência que se manteve nos dois períodos comparados.</p>
+  <div class="brief" style="margin-top:18px">
+    <div class="b"><div class="p">Prioridade alta</div><h3>Blusa Camila em Tranças Caneladas</h3>
+      <p class="why"><b>Por quê:</b> produto nº1 do site na semana, com R$14.395, 48 unidades, 31 carrinhos e 4,77% de compras por visualização.</p>
+      <p class="why"><b>Oportunidade:</b> nenhum anúncio com o nome da peça teve entrega nos dias analisados — demanda comprovada sem um criativo ativo que a nomeie.</p>
+      <p class="why"><b>Referência:</b> o Looks Verde, curadoria com bons resultados nos dois períodos (14 → 18 compras, ROAS 5,4 → 10,1).</p>
+    </div>
+    <div class="b"><div class="p">BIAMAR · pouca vitrine, boa resposta</div><h3>Regata BIAMAR Decote Coração, Vestido BIAMAR Midi Canelado e Camisa BIAMAR Viscolinho</h3>
+      <p class="why"><b>Por quê:</b> 14, 13 e 12 unidades com menos de 300 visualizações cada (4,90%, 5,56% e 5,80% de compras por visualização).</p>
+      <p class="why"><b>Oportunidade:</b> vendem bem com pouca exposição; mais vitrine pode confirmar se a taxa se sustenta.</p>
+      <p class="why"><b>Referência:</b> o vídeo narrado da Calça de Moletom BIAMAR (Ad 55), que estreou com 5 compras e ROAS 5,0.</p>
+    </div>
+    <div class="b"><div class="p">Anúncio ainda sem volume</div><h3>Conjunto Tânia Blusa e Calça em Viscose</h3>
+      <p class="why"><b>Por quê:</b> 2º produto em receita no site (R$8.399, 12 unidades), com 1.166 visualizações e 1,03% de compras por visualização.</p>
+      <p class="why"><b>Oportunidade:</b> os anúncios com o nome da peça somaram poucas compras nos dias analisados (2* e 1*); o interesse no site é maior que o resultado atribuído até agora.</p>
+      <p class="why"><b>Referência:</b> o vídeo de peça única da Calça Linho Puro Italiano, que estreou com 6 compras e ROAS 7,7.</p>
+    </div>
+    <div class="b"><div class="p">Pouca vitrine, boa resposta</div><h3>Casaco Alongado Canelado Louise e Regata Mara Canelada</h3>
+      <p class="why"><b>Por quê:</b> 15 e 14 unidades com só 68 e 107 visualizações (22,06% e 13,08% de compras por visualização).</p>
+      <p class="why"><b>Oportunidade:</b> nenhum anúncio leva o nome dessas peças; com tão poucas visualizações, mais exposição mostra se a resposta se mantém.</p>
+      <p class="why"><b>Referência:</b> o formato de curadoria do Looks Verde, que reúne várias peças num só criativo.</p>
+    </div>
+    <div class="b"><div class="p">Demanda a destravar</div><h3>Blusa/T-shirt BIAMAR Tricô Vazado e Calça BIAMAR Alfaiataria</h3>
+      <p class="why"><b>Por quê:</b> a peça mais vista do site (1.346 visualizações, 10 carrinhos, nenhuma unidade) e a 3ª mais vista (1.141 visualizações, 18 carrinhos, 0,18%).</p>
+      <p class="why"><b>Oportunidade:</b> o interesse existe; vale conteúdo focado no que ajuda a decidir a compra (caimento, tecido, medidas).</p>
+      <p class="why"><b>Referência:</b> o catálogo da Calça Janaína Jeans (AN8), o anúncio com mais compras nos dias analisados — sinal a confirmar fora do período promocional.</p>
+    </div>
+  </div>
+</section>
+
+<div style="padding-block:40px 24px;border-top:1px solid var(--line);text-align:center">
+  <div class="eyebrow" style="color:var(--sage)">Use Tricô · Criativos &amp; Produtos</div>
+  <p class="muted" style="font-size:.84rem;margin-top:6px">Edição semanal · produtos 23–29/11/2026 · anúncios 26–29/11/2026</p>
+</div>
+
+</div>
+</body>
+</html>
